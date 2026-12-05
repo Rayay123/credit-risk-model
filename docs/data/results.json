@@ -1,0 +1,189 @@
+{
+  "dataset": {
+    "mature_loans": 10624,
+    "train_loans": 6724,
+    "validation_loans": 703,
+    "test_loans": 3197,
+    "overall_default_rate": 0.207,
+    "test_default_rate": 0.204
+  },
+  "split": {
+    "train": "January-August 2015",
+    "validation": "September 2015",
+    "test": "October-December 2015"
+  },
+  "best_model": "Logistic regression",
+  "models": [
+    {
+      "model": "Logistic regression",
+      "roc_auc": 0.713,
+      "average_precision": 0.393,
+      "precision": 0.34,
+      "recall": 0.608,
+      "f1": 0.436,
+      "threshold": 0.21,
+      "confusion_matrix": [
+        [
+          1774,
+          770
+        ],
+        [
+          256,
+          397
+        ]
+      ]
+    },
+    {
+      "model": "Random forest",
+      "roc_auc": 0.711,
+      "average_precision": 0.385,
+      "precision": 0.315,
+      "recall": 0.677,
+      "f1": 0.43,
+      "threshold": 0.19,
+      "confusion_matrix": [
+        [
+          1585,
+          959
+        ],
+        [
+          211,
+          442
+        ]
+      ]
+    }
+  ],
+  "calibration": [
+    {
+      "predicted": 0.056,
+      "observed": 0.062
+    },
+    {
+      "predicted": 0.096,
+      "observed": 0.092
+    },
+    {
+      "predicted": 0.127,
+      "observed": 0.14
+    },
+    {
+      "predicted": 0.155,
+      "observed": 0.128
+    },
+    {
+      "predicted": 0.187,
+      "observed": 0.203
+    },
+    {
+      "predicted": 0.231,
+      "observed": 0.203
+    },
+    {
+      "predicted": 0.305,
+      "observed": 0.328
+    },
+    {
+      "predicted": 0.459,
+      "observed": 0.477
+    }
+  ],
+  "grade_risk": [
+    {
+      "grade": "A",
+      "loans": 522,
+      "observed": 0.048,
+      "predicted": 0.093
+    },
+    {
+      "grade": "B",
+      "loans": 987,
+      "observed": 0.123,
+      "predicted": 0.152
+    },
+    {
+      "grade": "C",
+      "loans": 949,
+      "observed": 0.214,
+      "predicted": 0.22
+    },
+    {
+      "grade": "D",
+      "loans": 443,
+      "observed": 0.368,
+      "predicted": 0.291
+    },
+    {
+      "grade": "E",
+      "loans": 225,
+      "observed": 0.449,
+      "predicted": 0.354
+    },
+    {
+      "grade": "F",
+      "loans": 60,
+      "observed": 0.65,
+      "predicted": 0.409
+    },
+    {
+      "grade": "G",
+      "loans": 11,
+      "observed": 0.091,
+      "predicted": 0.445
+    }
+  ],
+  "top_logistic_features": [
+    {
+      "feature": "term_ 36 months",
+      "coefficient": -0.708
+    },
+    {
+      "feature": "purpose_medical",
+      "coefficient": -0.543
+    },
+    {
+      "feature": "term_ 60 months",
+      "coefficient": 0.367
+    },
+    {
+      "feature": "home_ownership_MORTGAGE",
+      "coefficient": -0.36
+    },
+    {
+      "feature": "verification_status_Not Verified",
+      "coefficient": -0.35
+    },
+    {
+      "feature": "application_type_Individual",
+      "coefficient": -0.341
+    },
+    {
+      "feature": "purpose_credit_card",
+      "coefficient": -0.3
+    },
+    {
+      "feature": "revol_bal",
+      "coefficient": -0.282
+    },
+    {
+      "feature": "emp_length_6 years",
+      "coefficient": -0.267
+    },
+    {
+      "feature": "dti",
+      "coefficient": 0.211
+    },
+    {
+      "feature": "purpose_moving",
+      "coefficient": 0.206
+    },
+    {
+      "feature": "total_acc",
+      "coefficient": -0.204
+    }
+  ],
+  "notes": [
+    "Only Fully Paid and Charged Off loans are used because their outcomes are complete.",
+    "Payment history, recoveries, remaining principal, and other post-origination fields are excluded.",
+    "The model is a portfolio demonstration, not a lending decision system."
+  ]
+}

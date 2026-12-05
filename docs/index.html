@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A leakage-aware LendingClub default-risk modeling project by Raynard Taneka.">
+  <title>LendingClub Default Risk | Raynard Taneka</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow">Credit-risk portfolio project</p>
+    <h1>Which loans are most likely to default?</h1>
+    <p class="lede">A time-based LendingClub model comparison built without using information that appears after a loan is issued.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="summary-title">
+      <h2 id="summary-title">Model summary</h2>
+      <div class="metrics" id="metrics"></div>
+      <p class="small">The test set contains loans issued from October through December 2015. The decision threshold was selected on September loans.</p>
+    </section>
+
+    <section class="chart-section" aria-labelledby="grade-title">
+      <div>
+        <p class="eyebrow">Observed vs. predicted</p>
+        <h2 id="grade-title">Default risk rises across loan grades</h2>
+        <p>The model should separate risk while staying close to the observed rate. Hover a point for the exact value.</p>
+      </div>
+      <div id="grade-chart" class="chart"></div>
+    </section>
+
+    <section class="chart-section" aria-labelledby="features-title">
+      <div>
+        <p class="eyebrow">Interpretation</p>
+        <h2 id="features-title">What moved logistic risk estimates?</h2>
+        <p>Positive coefficients increase estimated default risk; negative coefficients lower it. These are associations, not causal effects.</p>
+      </div>
+      <div id="feature-chart" class="chart"></div>
+    </section>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">How I built it</h2>
+      <div class="method-grid">
+        <article><strong>1. Define a complete outcome</strong><p>Keep only fully paid and charged-off loans.</p></article>
+        <article><strong>2. Prevent leakage</strong><p>Remove payments, recoveries, balances, and later credit scores.</p></article>
+        <article><strong>3. Test on later loans</strong><p>Train on January-August and evaluate on October-December.</p></article>
+        <article><strong>4. Compare models</strong><p>Evaluate logistic regression and a random forest using ranking and classification metrics.</p></article>
+      </div>
+    </section>
+
+    <section class="limitations" aria-labelledby="limits-title">
+      <h2 id="limits-title">Limitations</h2>
+      <p>This sample covers one lender and one year. LendingClub grades and interest rates already contain underwriting information, and the model has not been tested for fairness or stability across economic cycles. It should not be used to approve or deny credit.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Built by Raynard Taneka · Historical LendingClub sample · Portfolio demonstration only</p>
+  </footer>
+
+  <div class="tooltip" role="status" aria-live="polite"></div>
+</body>
+</html>
+
